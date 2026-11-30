@@ -2,16 +2,6 @@
 
 A self-hosted dashboard for checking AI subscription allowances, API balances, credits and reset dates in one place. Start with the included demo, then add the providers you use.
 
-**Subscriptions and monthly credits**
-
-![Subscriptions and monthly credits](docs/screenshots/subscriptions.png)
-
-**All APIs**
-
-![API allowances, balances and expiration dates](docs/screenshots/all-apis.png)
-
-The screenshots use example accounts. The All APIs screenshot includes a few recorded balances. The runnable demo uses fictional figures throughout.
-
 ## Try it in two commands
 
 Use Python 3.10 or newer. The server and demo use only the Python standard library. Use a recent browser.
@@ -21,7 +11,7 @@ python demo.py
 python serve.py --state-dir .local/demo
 ```
 
-Open [http://127.0.0.1:18812](http://127.0.0.1:18812). The demo runs without sign-ins or API calls. To start a separate live instance on another port, run `python serve.py --state-dir .local --port 18813`.
+Open [http://127.0.0.1:18812](http://127.0.0.1:18812). The demo runs without sign-ins or API calls. Its generated settings in `.local/demo/dashboard.json` include examples you can reuse for your own display labels and credit records. To start a separate live instance on another port, run `python serve.py --state-dir .local --port 18813`.
 
 ## How it works
 
@@ -30,6 +20,20 @@ Open [http://127.0.0.1:18812](http://127.0.0.1:18812). The demo runs without sig
 3. **Display.** The local server embeds the snapshot and optional display settings into a single HTML page on demand. Reload for new readings. Countdown timers update in the open page. Where a provider lacks a usable reading, the pencil lets you fill gaps in that browser.
 
 The browser receives display data. API calls run in the collector, and the page has no browser-side keys. The intended deployment is local or behind private access you set up yourself. The server listens on loopback and has no built-in authentication.
+
+## Dashboard examples
+
+The screenshots and offline demo use anonymized examples based on recorded quotas and balances. Demo dates are set relative to when you run it so countdowns stay useful. The figures are examples and do not update from provider accounts.
+
+The examples show separate Google accounts and model pools, expiring Codex reset credits, estimated monthly balances and separate promotional grants, account versus key usage, and plan allowances versus larger team balances. The monthly and one-time tables also show manual observations, credits with unknown balances, and offers awaiting redemption.
+
+**Subscriptions and monthly credits**
+
+![Subscriptions and monthly credits](docs/screenshots/subscriptions.png)
+
+**All APIs**
+
+![API allowances, balances and expiration dates](docs/screenshots/all-apis.png)
 
 ## Connect your accounts
 
