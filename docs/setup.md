@@ -24,7 +24,6 @@ The server, manual entries and API readers are OS-independent. The supplied subs
 | `claude` | Claude Code signed in and CodexBar CLI in WSL with support for its Claude CLI usage source. |
 | `google` | A signed-in, `/usage`-capable Antigravity CLI (`agy`) in WSL. The reader rejects a response that reports a model turn or tokens. |
 | `google-secondary` | A separate signed-in Antigravity launcher in WSL. Set `DASHBOARD_WSL_AGY_SECONDARY` to its executable path. The reader uses only this launcher for the second account. |
-| `devin` | The signed-in Windows Devin client with its bundled CLI. This reader depends on the client version and install layout. |
 | `cursor` / `grokbot` | A WSL CodexBar build with Cursor account selection (`--account`) and saved logins. The GrokBot row expects a separate X-linked Cursor account that actually returns the Grok Bot pool. |
 | `zai` | CodexBar CLI in WSL and a ZAI usage credential in `ZAI_API_KEY`. The reader uses a temporary CodexBar config for this call. |
 

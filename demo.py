@@ -127,7 +127,6 @@ def make_demo(directory=DEMO_DIR):
     config = {
         "demo": True,
         "timeZone": "America/Mexico_City",
-        "hiddenProviders": ["devin"],
         "chatgpt-pro": {"login": "Demo account", "creditBalanceExpiresOn": day(31)},
         "claude": {"login": "Demo account"},
         "google": {"login": "Example account 1"},

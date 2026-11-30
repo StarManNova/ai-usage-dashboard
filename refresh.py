@@ -12,7 +12,7 @@ import tempfile
 
 from api_reader import READERS as API_READERS, calendar_date, valid_expiry_date
 
-SUBSCRIPTIONS = ("chatgpt-pro", "claude", "google", "google-secondary", "devin", "grokbot", "cursor", "zai")
+SUBSCRIPTIONS = ("chatgpt-pro", "claude", "google", "google-secondary", "grokbot", "cursor", "zai")
 ORDINARY_APIS = ("runway-api", "elevenlabs-api", "tavily-api", "firecrawl-api", "x-api", "x-app-api", "v0-api")
 INTERVALS = dict.fromkeys(SUBSCRIPTIONS, 1800) | dict.fromkeys(ORDINARY_APIS, 21600) | dict.fromkeys(("openai-api", "anthropic-api"), 86400)
 

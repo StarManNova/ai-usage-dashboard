@@ -1,7 +1,6 @@
 {
   "timeZone": "America/New_York",
   "hiddenProviders": [
-    "devin",
     "google-secondary",
     "x-app-api"
   ],

@@ -280,7 +280,7 @@ test('both Google AI Pro accounts get their own grouped rows and a missing secon
   // Synthetic placeholder login; the real one stays in the private template.
   const privateAccounts = {'google-secondary': {login: 'second@example.org'}, loginAliases: {'second@example.org': 'Second alias'}};
   const both = renderDashboard({google: reading(85,82), 'google-secondary': reading(40,30)}, privateAccounts, clock);
-  assert.equal(both.subscriptionCount, 8);
+  assert.equal(both.subscriptionCount, 7);
   const collapsed = googleBodies(both.subscriptions);
   assert.equal(collapsed.length, 2);
   for (const rows of collapsed) {
@@ -331,10 +331,10 @@ test('both Google AI Pro accounts get their own grouped rows and a missing secon
 });
 
 test('the edit button appears only where an account relies on manual entry',()=>{
-  const data = {claude:{data:{rows:[{name:'Weekly',remaining:50}]}}, devin:{data:{rows:[{name:'Weekly',remaining:50}]}}};
+  const data = {claude:{data:{rows:[{name:'Weekly',remaining:50}]}}, zai:{data:{rows:[{name:'Weekly',remaining:50}]}}};
   const edit = id => new RegExp('<button type="button" class="edit" data-account="'+id+'"');
   const live = renderDashboard(data);
-  assert.doesNotMatch(accountLine(live.subscriptions,'Claude')+accountLine(live.subscriptions,'Devin'),/class="edit"/);
+  assert.doesNotMatch(accountLine(live.subscriptions,'Claude')+accountLine(live.subscriptions,'ZAI'),/class="edit"/);
   // No reading at all.
   assert.match(accountLine(live.subscriptions,'Cursor'),edit('cursor'));
   assert.doesNotMatch(live.monthly,/class="edit"/);
@@ -342,13 +342,13 @@ test('the edit button appears only where an account relies on manual entry',()=>
   const observed = {claude:{grants:{observedOn:'2026-11-24',items:[{type:'Full',count:1,expiry:'2099-01-01T00:00:00Z'}]}}};
   const recorded = renderDashboard(data,observed).subscriptions;
   assert.match(accountLine(recorded,'Claude'),edit('claude'));
-  assert.doesNotMatch(accountLine(recorded,'Devin'),/class="edit"/);
+  assert.doesNotMatch(accountLine(recorded,'ZAI'),/class="edit"/);
   // A manual window value, even in a collapsed 5-hour row, and a locally changed login.
   const stored = {'usage-overview.account.claude':JSON.stringify({windows:[{},{remaining:30}]}),
-    'usage-overview.account.devin':JSON.stringify({login:'Local label'})};
+    'usage-overview.account.zai':JSON.stringify({login:'Local label'})};
   const manual = renderDashboard(data,{},null,stored).subscriptions;
   assert.match(accountLine(manual,'Claude'),edit('claude'));
-  assert.match(accountLine(manual,'Devin'),/<span class="login-value">Local label<\/span>.*class="edit" data-account="devin"/);
+  assert.match(accountLine(manual,'ZAI'),/<span class="login-value">Local label<\/span>.*class="edit" data-account="zai"/);
 });
 
 test('Monthly credits projects only replenishing provider rows from the same readings',()=>{
@@ -421,11 +421,9 @@ test('All APIs keeps calendar-only expiries and separate renewal times, includin
 test('private records mirror API credits, keep dated notes and annotate an existing subscription',()=>{
   const observedOn = '2026-11-24';
   const data = {
-    devin:{data:{rows:[{name:'Weekly',remaining:30}]}},
     'openai-api':{data:{rows:[{name:'Credit balance'}],balance:'109.00 USD'}}
   };
   const records = {
-    devin:{plan:'Private Devin plan',renewal:{status:'cancels',on:'2099-11-30'}},
     grokbot:{plan:'Private X Premium plan',renewal:{status:'renews',on:'2099-12-03'}},
     monthlyCredits:[
       {accountId:'openai-api',name:'Monthly',grantAmount:'25 USD',observedOn,renewsOn:'2099-12-01'},
@@ -443,27 +441,13 @@ test('private records mirror API credits, keep dated notes and annotate an exist
     ]
   };
   const {subscriptions, apis, apiCount, monthly, oneTime, oneTimeHidden} = renderDashboard(data,records);
-  // Devin and X/GrokBot show no plan details; with no reset to label, the cancellation stays beside Devin.
-  assert.match(accountLine(subscriptions,'Devin'),/<strong>Devin<\/strong><span class="sub">Cancels on 11\/30<\/span><\/div>/);
-  assert.match(renderedRows(subscriptions,'Devin')[0],/Weekly.*30%/);
   // X/GrokBot has no reading here, so it relies on manual entry and offers the edit button.
   assert.match(accountLine(subscriptions,'X/GrokBot'),/<strong>X\/GrokBot<\/strong><button type="button" class="edit" data-account="grokbot"/);
   // Its only pool is Grok Bot, so the limit line leaves the pool name out.
   const grok = note => renderedCell(renderedRows(renderDashboard({grokbot:{data:{rows:[{name:'Weekly',note,remaining:95}]}}}).subscriptions,'X/GrokBot')[0],'Usage');
   assert.equal(grok('Grok Bot'),'<span class="limit-name">Weekly</span>');
   assert.equal(grok('Grok Bot · shared pool'),'<span class="limit-name">Weekly<span class="limit-detail"> – shared pool</span></span>');
-  assert.doesNotMatch(subscriptions,/class="sub">[^<]*(Private (Devin|X Premium) plan|Renews on 12\/03)|Grokbot/);
-  assert.equal((subscriptions.match(/<strong>Devin<\/strong>/g) || []).length,1);
-  data.devin.data.rows[0].resetsAt = '2099-11-30T08:00:00Z';
-  const cancelling = renderDashboard(data,records).subscriptions;
-  assert.match(accountLine(cancelling,'Devin'),/<strong>Devin<\/strong><\/div>/);
-  assert.match(renderedCell(renderedRows(cancelling,'Devin')[0],'Resets at'),/<\/span><span class="labelled-reset"><span class="reset-label">Cancels<\/span> <time[^>]*>11\/30 <span class="clock">02:00/);
-  // A reset on another day leaves the cancellation date beside the name.
-  data.devin.data.rows[0].resetsAt = '2099-12-01T08:00:00Z';
-  const later = renderDashboard(data,records).subscriptions;
-  assert.match(accountLine(later,'Devin'),/<strong>Devin<\/strong><span class="sub">Cancels on 11\/30<\/span>/);
-  assert.doesNotMatch(renderedBody(later,'Devin'),/reset-label/);
-  delete data.devin.data.rows[0].resetsAt;
+  assert.doesNotMatch(subscriptions,/class="sub">[^<]*(Private X Premium plan|Renews on 12\/03)|Grokbot/);
   assert.equal(apiCount,renderDashboard({}).apiCount+2);
   assert.match(apis,/Example &lt;Research&gt;.*Alias &quot;A&quot;.*data-account="example-api"/);
   assert.match(apis,/Standalone.*Courtesy credits/);
@@ -493,15 +477,34 @@ test('private records mirror API credits, keep dated notes and annotate an exist
   assert.doesNotMatch(exact.apis+exact.monthly,/\$25\/mo|per month/);
 });
 
-test('Devin keeps the recorded cancellation date after it passes',()=>{
+test('a subscription keeps the recorded cancellation date after it passes',()=>{
   const now = Date.parse('2026-11-25T12:00:00Z');
-  const records = {devin:{renewal:{status:'cancels',on:'2026-11-24'}}};
+  const records = {grokbot:{renewal:{status:'cancels',on:'2026-11-24'}}};
   for (const reset of ['2026-11-30T08:00:00Z','2026-11-24T08:00:00Z']) {
-    const data = {devin:{data:{rows:[{name:'Weekly',remaining:30,resetsAt:reset}]}}};
+    const data = {grokbot:{data:{rows:[{name:'Weekly',remaining:30,resetsAt:reset}]}}};
     const {subscriptions} = renderDashboard(data,records,now);
-    assert.match(accountLine(subscriptions,'Devin'),/<strong>Devin<\/strong><span class="sub">Cancellation date 11\/24<\/span>/);
-    assert.doesNotMatch(renderedCell(renderedRows(subscriptions,'Devin')[0],'Resets at'),/reset-label/);
+    assert.match(accountLine(subscriptions,'X/GrokBot'),/<strong>X\/GrokBot<\/strong><span class="sub">Cancellation date 11\/24<\/span>/);
+    assert.doesNotMatch(renderedCell(renderedRows(subscriptions,'X/GrokBot')[0],'Resets at'),/reset-label/);
   }
+});
+
+test('an upcoming cancellation labels a reset on the same date',()=>{
+  const records = {grokbot:{renewal:{status:'cancels',on:'2099-11-30'}}};
+  const reading = {name:'Weekly',remaining:30};
+  const data = {grokbot:{data:{rows:[reading]}}};
+  const render = () => renderDashboard(data,records,Date.parse('2099-11-20T12:00:00Z')).subscriptions;
+  assert.match(accountLine(render(),'X/GrokBot'),/Cancels on 11\/30/);
+
+  reading.resetsAt = '2099-11-30T08:00:00Z';
+  const sameDay = render();
+  assert.doesNotMatch(accountLine(sameDay,'X/GrokBot'),/Cancels/);
+  assert.match(renderedCell(renderedRows(sameDay,'X/GrokBot')[0],'Resets at'),
+    /class="reset-label">Cancels<\/span> <time[^>]*>11\/30 <span class="clock">02:00/);
+
+  reading.resetsAt = '2099-12-01T08:00:00Z';
+  const anotherDay = render();
+  assert.match(accountLine(anotherDay,'X/GrokBot'),/Cancels on 11\/30/);
+  assert.doesNotMatch(renderedBody(anotherDay,'X/GrokBot'),/reset-label/);
 });
 
 test('v0 monthly credits, linked OpenAI renewal and manual provider snapshots stay distinct',()=>{
@@ -636,10 +639,10 @@ test('an open page redraws every minute: countdowns, colors, provider order and 
     'chatgpt-pro':{data:{rows:[{name:'Weekly',remaining:50,resetsAt:at(2*D)}],resets:1,grants:[{type:'Full',count:1,expiry:at(2*D+2*H)}]}},
     claude:{data:{rows:[{name:'Weekly',remaining:50,resetsAt:at(30*M)},{name:'Five-hour',remaining:50,resetsAt:at(2*H)}]}},
     // A daily window never orders providers, however soon it resets.
-    devin:{data:{rows:[{name:'Daily',remaining:50,resetsAt:at(H)},{name:'Weekly',remaining:50,resetsAt:at(6*D)}]}}
+    grokbot:{data:{rows:[{name:'Daily',remaining:50,resetsAt:at(H)},{name:'Weekly',remaining:50,resetsAt:at(6*D)}]}}
   },{},clock);
   const order = table => [...table.matchAll(/<tbody aria-label="([^ "]+)/g)].map(match => match[1]);
-  assert.deepEqual(order(page.subscriptions),['Claude','ChatGPT','Devin','Google','Google','X/GrokBot','Cursor','ZAI']);
+  assert.deepEqual(order(page.subscriptions),['Claude','ChatGPT','X/GrokBot','Google','Google','Cursor','ZAI']);
   page.toggleFiveHour('claude');
   let [weekly, fiveHour] = renderedRows(page.subscriptions,'Claude');
   assert.match(renderedCell(weekly,'Resets at'),/^<span class="countdown urgent">30 min<\/span><time[^>]*>Mon <span class="clock">06:30</);
@@ -648,7 +651,7 @@ test('an open page redraws every minute: countdowns, colors, provider order and 
   page.setClock(clock+3*H);
   page.sandbox.tick();
   const later = page.elements['#subscription-table'].innerHTML;
-  assert.deepEqual(order(later),['ChatGPT','Devin','Claude','Google','Google','X/GrokBot','Cursor','ZAI']);
+  assert.deepEqual(order(later),['ChatGPT','X/GrokBot','Claude','Google','Google','Cursor','ZAI']);
   [weekly, fiveHour] = renderedRows(later,'Claude');
   // Passed resets lose their countdown and show the date again.
   assert.match(renderedCell(weekly,'Resets at'),/^<time[^>]*>03\/10 <span class="clock">06:30</);
@@ -703,7 +706,7 @@ test('providers are ordered by their next weekly or monthly reset, and All APIs 
   dashboard.toggleFiveHour('claude');
   const {subscriptions, apis, monthly} = dashboard;
   assert.deepEqual(order(subscriptions),collapsedOrder);
-  assert.deepEqual(order(subscriptions).map(label => label.split(' ')[0]),['Cursor','Claude','ChatGPT','ZAI','Google','Google','Devin','X/GrokBot']);
+  assert.deepEqual(order(subscriptions).map(label => label.split(' ')[0]),['Cursor','Claude','ChatGPT','ZAI','Google','Google','X/GrokBot']);
   // Rows within a provider keep their order.
   assert.match(renderedRows(subscriptions,'Claude')[0],/Weekly/);
   assert.deepEqual(order(apis),['Anthropic Claude · direct API','X API Social platform','ElevenLabs Creator','Vercel v0 v0 credits',
@@ -717,16 +720,16 @@ test('providers are ordered by their next weekly or monthly reset, and All APIs 
 
 test('a subscription with only a five-hour window can still be opened',()=>{
   const dashboard = renderDashboard({
-    devin:{data:{rows:[{name:'5-hour',remaining:21}]}},
+    zai:{data:{rows:[{name:'5-hour',remaining:21}]}},
     'tavily-api':{data:{rows:[{name:'5-hour',remaining:22}]}}
   });
-  const collapsed = renderedRows(dashboard.subscriptions,'Devin');
+  const collapsed = renderedRows(dashboard.subscriptions,'ZAI');
   assert.equal(collapsed.length,1);
-  assert.match(accountLine(dashboard.subscriptions,'Devin'),/data-five-hour="devin" aria-expanded="false"/);
-  assert.doesNotMatch(renderedBody(dashboard.subscriptions,'Devin'),/>5-hour<|21%/);
+  assert.match(accountLine(dashboard.subscriptions,'ZAI'),/data-five-hour="zai" aria-expanded="false"/);
+  assert.doesNotMatch(renderedBody(dashboard.subscriptions,'ZAI'),/>5-hour<|21%/);
   assert.match(renderedRows(dashboard.apis,'Tavily')[0],/>5-hour<.*22%/);
-  dashboard.toggleFiveHour('devin');
-  assert.match(renderedBody(dashboard.subscriptions,'Devin'),/aria-expanded="true".*>5-hour<.*21%/);
+  dashboard.toggleFiveHour('zai');
+  assert.match(renderedBody(dashboard.subscriptions,'ZAI'),/aria-expanded="true".*>5-hour<.*21%/);
 });
 
 test('calendar-only weekly resets show the weekday while it identifies a Mexico City date',()=>{
@@ -801,12 +804,12 @@ test('amounts show whole dollars, round thousands as k and monthly amounts as /m
 });
 
 test('private settings can hide providers and their linked credit rows',()=>{
-  const data = {devin:{data:{rows:[{name:'Weekly', remaining:50}]}}, 'x-app-api':{data:{rows:[{name:'Credits', remaining:50}]}}};
-  const result = renderDashboard(data, {hiddenProviders:['devin','x-app-api'],
+  const data = {zai:{data:{rows:[{name:'Weekly', remaining:50}]}}, 'x-app-api':{data:{rows:[{name:'Credits', remaining:50}]}}};
+  const result = renderDashboard(data, {hiddenProviders:['zai','x-app-api'],
     monthlyCredits:[{accountId:'x-app-api',provider:'Hidden account',name:'Monthly',observedOn:'2026-11-30'}]});
-  assert.equal(result.subscriptionCount, 7);
+  assert.equal(result.subscriptionCount, 6);
   assert.equal(result.apiCount, 8);
-  assert.doesNotMatch(result.subscriptions, /Devin/);
+  assert.doesNotMatch(result.subscriptions, /ZAI/);
   assert.doesNotMatch(result.apis, /Second developer app/);
   assert.doesNotMatch(result.monthly, /Hidden account/);
 });

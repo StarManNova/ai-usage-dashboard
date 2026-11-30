@@ -27,6 +27,8 @@ The screenshots and offline demo use anonymized examples based on recorded quota
 
 The examples show separate Google accounts and model pools, expiring Codex reset credits, estimated monthly balances and separate promotional grants, account versus key usage, and plan allowances versus larger team balances. The monthly and one-time tables also show manual observations, credits with unknown balances, and offers awaiting redemption.
 
+The Google Cloud example lists grants separately because monthly grants can accumulate and each expires a year after issue. The example keeps the remaining balance unknown for offers awaiting a billing account. [Google’s guide to monthly Cloud credits](https://blog.google/innovation-and-ai/technology/developers-tools/google-cloud-credits-gdp-ai-studio/)
+
 **Subscriptions and monthly credits**
 
 ![Subscriptions and monthly credits](docs/screenshots/subscriptions.png)
@@ -39,7 +41,7 @@ The examples show separate Google accounts and model pools, expiring Codex reset
 
 The [setup guide](docs/setup.md) lists provider IDs, credentials, Windows and WSL requirements, display settings and scheduling. [Credit baselines](docs/credit-baselines.md) explains optional OpenAI and Anthropic estimates from dated billing observations.
 
-The included readers cover ChatGPT/Codex, Claude, Google AI Pro, Devin, Cursor, X/GrokBot and ZAI subscriptions, plus OpenAI, Anthropic, Runway, ElevenLabs, Tavily, Firecrawl, X and Vercel v0 API accounts. Other credits, such as Google Colab, can be recorded manually. Collection is opt-in per provider. Reader compatibility depends on the tools and account plans you use.
+The included readers cover ChatGPT/Codex, Claude, Google AI Pro, Cursor, X/GrokBot and ZAI subscriptions, plus OpenAI, Anthropic, Runway, ElevenLabs, Tavily, Firecrawl, X and Vercel v0 API accounts. Other credits, such as Google Colab, can be recorded manually. Collection is opt-in per provider. Reader compatibility depends on the tools and account plans you use.
 
 ## Checks
 

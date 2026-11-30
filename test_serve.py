@@ -29,7 +29,7 @@ class SnapshotTests(unittest.TestCase):
     def test_settings_are_injected_without_closing_the_script(self):
         tag = '<script type="application/json" id="private-accounts">{}</script>'
         self.page.write_text(self.marker + tag, encoding="utf8")
-        settings = {"chatgpt-pro": {"login": "</script>"}, "hiddenProviders": ["devin"]}
+        settings = {"chatgpt-pro": {"login": "</script>"}, "hiddenProviders": ["zai"]}
         self.snapshot.with_name("dashboard.json").write_text(json.dumps(settings), encoding="utf-8-sig")
         page = render(self.page, self.snapshot).decode()
         self.assertEqual(page.count("</script>"), 2)

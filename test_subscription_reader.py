@@ -321,11 +321,6 @@ class NativeReaderTests(unittest.TestCase):
         self.assertEqual(result['rows'][-1]['note'], 'Fable only')
         self.assertIsNone(result['resets'])
 
-    def test_devin_error_is_actionable(self):
-        with mock.patch.object(reader.devin_usage,'read',side_effect=reader.devin_usage.DevinUnavailable('Sign in to Devin.')):
-            with self.assertRaisesRegex(reader.ReaderError, 'Sign in to Devin'):
-                reader.read_devin()
-
 
 def agy_report(**overrides):
     report = {'status': 'SUCCESS', 'num_turns': 0, 'usage': {'total_tokens': 0}, 'command': {

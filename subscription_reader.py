@@ -3,7 +3,7 @@
 
 Usage: python subscription_reader.py ACCOUNT_ID
 
-ACCOUNT_ID is one of: chatgpt-pro, claude, google, google-secondary, devin,
+ACCOUNT_ID is one of: chatgpt-pro, claude, google, google-secondary,
 grokbot, cursor, zai.
 
 On success, stdout carries exactly one JSON object:
@@ -23,7 +23,6 @@ Sources (all read-only, standard-library Python on Windows):
                the configured account. Reset credits are counted, never
                redeemed.
   claude       CodexBar's native Claude CLI usage command in WSL.
-  devin        Windows Devin auth status and ACP initialization, via devin_usage.
   google       WSL `agy --print /usage`, a local slash command. The reader
                requires a /usage-capable agy and rejects any report with turns
                or tokens.
@@ -54,8 +53,6 @@ import subprocess
 import sys
 import threading
 import time
-
-import devin_usage
 
 
 WSL_DISTRO = os.environ.get('DASHBOARD_WSL_DISTRO')
@@ -482,7 +479,7 @@ def reset_grants(credits, available):
     return [{'type': kind, 'expiry': expiry, 'count': counts[kind, expiry]} for kind, expiry in order]
 
 
-# --- Native Claude and Devin clients ----------------------------------------
+# --- Native Claude client ----------------------------------------
 
 def read_claude():
     code, stdout, _ = wsl([WSL_CODEXBAR, 'usage', '--provider', 'claude', '--source', 'cli',
@@ -498,13 +495,6 @@ def read_claude():
         note = item['label'] if item['slot'] == 'extra' else None
         rows.append(codexbar_row(item, note, item['label'] or 'Usage'))
     return finish(rows, login=login)
-
-
-def read_devin():
-    try:
-        return devin_usage.read()
-    except devin_usage.DevinUnavailable as error:
-        raise ReaderError(str(error)) from None
 
 
 # --- Google AI Pro: WSL Antigravity /usage -------------------------------------
@@ -766,7 +756,6 @@ READERS = {
     'claude': read_claude,
     'google': read_google,
     'google-secondary': read_google_secondary,
-    'devin': read_devin,
     'grokbot': read_grokbot,
     'cursor': read_cursor,
     'zai': read_zai,
