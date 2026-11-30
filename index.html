@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="color-scheme" content="dark">
+  <title>AI Usage Dashboard</title>
+  <style>
+    :root{color-scheme:dark;--ink:#fff;--muted:#d4d4d4;--line:#383838;--paper:#0c0c0c;--green:#abebcf;--soft:#181c19;--bg:#000}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Segoe UI,Arial,sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:4px}button{color:inherit} [hidden]{display:none!important}
+    .shell{max-width:1232px;margin:auto;padding:0 44px}.topbar{height:62px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;font-size:15px;font-weight:650;letter-spacing:-.3px}.mark{background:#252525;color:var(--ink);border-radius:9px;width:30px;height:30px;display:grid;place-items:center;font-size:17px}main{padding:28px 0 24px}.eyebrow{text-transform:uppercase;font-size:11px;letter-spacing:1.8px;font-weight:650;color:var(--green);margin:0 0 9px}h1{font-size:42px;line-height:1.15;letter-spacing:-1.7px;font-weight:600;margin:0 0 14px}.intro{display:flex;align-items:end;justify-content:space-between;gap:24px}.intro p{color:var(--muted);margin:0;font-size:15px}.zone{font-size:12px;text-align:right;flex-shrink:0;color:var(--muted)}.zone strong{display:block;color:var(--ink);font-weight:500}.overview{margin:30px 0;display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:14px}.stat{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:18px 22px;display:flex;align-items:center;gap:15px}.stat .number{font-size:30px;letter-spacing:-1px;line-height:1.2;font-weight:550}.stat .label{color:var(--muted);font-size:12px}.stat .label strong{display:block;color:var(--ink);font-size:13px;font-weight:600}.stat.note{background:var(--soft);border-color:var(--line);gap:12px}.status-dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0}.tabs{display:inline-flex;background:#181818;padding:4px;border-radius:10px;gap:3px;margin-bottom:14px}.tabs button{border:0;background:transparent;border-radius:7px;padding:9px 19px;font-size:13px;font-weight:600;color:var(--muted)}.tabs button[aria-selected=true]{background:#383838;color:var(--ink);box-shadow:inset 0 0 0 1px #595959}.count{margin-left:9px;font-size:11px;font-weight:500;opacity:.9}.section-heading{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:13px;gap:18px}h2{font-size:18px;letter-spacing:-.4px;font-weight:600;margin:0}.section-heading p{margin:0;color:var(--muted);font-size:12px}.table-wrap{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--paper)}table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}thead{background:#171717}th{padding:13px 20px;color:var(--muted);font-size:10px;font-weight:650;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid var(--line)}th:nth-child(1){width:21%}th:nth-child(2){width:26%}th:nth-child(3){width:17%}th:nth-child(4){width:16%}th:nth-child(5){width:20%}td{padding:18px 20px;vertical-align:top}tbody+tbody{border-top:1px solid var(--line)}tbody tr+tr td{border-top:1px solid #282828}.provider{display:flex;gap:11px;align-items:start}.provider strong{display:block;font-weight:600;font-size:13px}.sub{display:block;font-size:11px;line-height:1.45;color:var(--muted);margin-top:3px}.login-value{display:block;font-size:12px;overflow-wrap:anywhere;line-height:1.6}.edit{border:0;background:none;color:var(--green);padding:0;margin-top:5px;font-size:11px;text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:3px}.limit-name{font-size:12px;font-weight:550}.unknown{color:var(--muted);font-size:12px}.remaining{font-size:17px;line-height:1.1;color:var(--ink)}.track{height:3px;width:65px;border-top:2px dotted #777;margin-top:10px}.reset{font-size:12px;color:var(--muted)}.cell-label{display:none}.table-note{display:flex;justify-content:space-between;gap:16px;padding:14px 4px;color:var(--muted);font-size:11px}.key{display:flex;align-items:center;gap:7px}.key i{width:18px;border-top:2px dotted #777}.context{margin-top:19px;border-top:1px solid var(--line);padding-top:17px;font-size:12px;color:var(--muted)}summary{cursor:pointer;color:var(--ink);width:fit-content}details p{max-width:780px}footer{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.notice{min-height:18px;color:var(--green);font-size:12px;margin-top:10px}
+    dialog{border:1px solid var(--line);border-radius:15px;padding:27px;max-width:440px;width:calc(100% - 32px);background:#111;box-shadow:0 20px 80px #0009;color:var(--ink)}dialog::backdrop{background:#000b}dialog h2{font-size:22px}dialog p{color:var(--muted);font-size:13px}label{display:block;font-size:12px;font-weight:600;margin:22px 0 7px}input{width:100%;padding:11px 12px;border:1px solid #666;border-radius:7px;background:var(--paper);color:var(--ink)}.dialog-actions{display:flex;justify-content:space-between;gap:12px;margin-top:24px}.dialog-actions button{border:1px solid var(--line);background:var(--paper);padding:9px 14px;border-radius:7px;font-size:12px}.dialog-actions .primary{background:var(--green);color:#10271d;border-color:var(--green)}.dialog-actions .reset-local{padding-left:0;border:0;color:var(--muted)}.dialog-error{color:#ffae9f;min-height:18px;font-size:12px;margin-top:9px}
+    .intro{margin-bottom:16px}
+    .warning{color:#ffd38a}.balance{font-size:13px;overflow-wrap:anywhere}
+    .track{max-width:100%;overflow:hidden}
+    .track.known{border:0;background:#3b3b3b;height:4px;border-radius:4px}
+    .track span{display:block;height:100%;background:var(--green)}
+    .shell{max-width:1440px}
+    th:nth-child(1){width:30%}th:nth-child(2){width:17%}th:nth-child(3){width:38%}th:nth-child(4){width:15%}
+    #subscription-table th:nth-child(1){width:30%}#subscription-table th:nth-child(2){width:17%}
+    #subscription-table th:nth-child(3){width:20%}#subscription-table th:nth-child(4){width:18%}
+    #subscription-table th:nth-child(5){width:15%}
+    #api-table th:nth-child(1){width:27%}#api-table th:nth-child(2){width:15%}
+    #api-table th:nth-child(3){width:10%}#api-table th:nth-child(4){width:17%}
+    #api-table th:nth-child(5){width:16%}#api-table th:nth-child(6){width:15%}
+    .countdown{display:inline-block;margin-right:6px;padding:1px 6px;border-radius:5px;font-size:11px;line-height:1.35;font-variant-numeric:tabular-nums;color:var(--ink)}
+    .countdown.near,.tone.near{background:#fbe7a1;color:#3d2f00}.countdown.soon,.tone.soon{background:#f8c4c0;color:#4d1310}.countdown.urgent,.tone.urgent{background:#a51d1d;color:#fff}
+    .countdown:is(.near,.soon,.urgent){font-weight:600}
+    .tone{display:inline-block;padding:1px 6px;border-radius:5px}.tone:is(.near,.soon,.urgent) .reset{color:inherit}
+    .meter.low .track span{background:#f2c94c}.meter.critical .track span{background:#ef4b4b}
+    .meter.critical .track.known{background:#6b2626}
+    .reset-label{font-size:12px}.labelled-reset{display:inline-block}
+    #one-time-table th{width:20%}
+    .allowance-section{margin-top:22px}
+    .credit-tables td{overflow-wrap:anywhere}
+    .empty{color:var(--muted);margin:0;padding:10px;font-size:12px}
+    .table-wrap :is(th,td){padding-inline:10px}
+    td{padding-block:6px;line-height:1.25}th{padding-block:8px}
+    .sub{line-height:1.25;margin-top:2px}.updated .sub:first-of-type{margin-top:0}
+    .meter{display:flex;align-items:center;gap:6px;min-height:16px}
+    .meter .track{flex:0 1 58px;min-width:12px;margin:0}
+    .meter .remaining{font-size:11px;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .grant{font-size:12px;line-height:1.4}.grant strong{font-weight:600}.reset{display:inline-block}
+    .table-wrap tr.continuation td{border-top:0}
+    .clock{white-space:nowrap}
+    .provider{flex-wrap:wrap;align-items:baseline;column-gap:7px;row-gap:2px}
+    .provider strong{display:inline;font-size:15px;line-height:1.3}
+    .provider .login-value{display:inline;font-size:11px;line-height:1.3;color:var(--muted)}
+    .provider .sub{display:inline;margin:0;font-size:12px;line-height:1.3}
+    .edit{display:inline-grid;place-items:center;align-self:center;width:22px;height:22px;margin:-3px 0;border-radius:6px;color:var(--muted);text-decoration:none}
+    .edit:hover{color:var(--green);background:#262626}.edit svg{width:13px;height:13px}
+    .limit-detail{color:var(--muted);font-weight:400}
+    @media(min-width:941px){
+      .table-wrap tr.account td{padding-top:12px;padding-bottom:4px}
+      .table-wrap tbody tr+tr td{border-top:0;padding-block:4px}
+      .table-wrap tr.account~tr td:first-child{padding-left:24px}
+      .table-wrap tbody tr:last-child td,.table-wrap td[rowspan]{padding-bottom:12px}
+    }
+    .window-toggle{display:inline-flex;align-items:center;gap:7px;padding:0;border:0;background:none;font:inherit;text-align:left}
+    .window-toggle span{width:6px;height:6px;border-right:1px solid;border-bottom:1px solid;transform:translateY(-2px) rotate(45deg);color:var(--muted)}
+    .window-toggle[aria-expanded=true] span{transform:translateY(1px) rotate(-135deg)}
+    fieldset{border:1px solid var(--line);margin:18px 0 0;padding:3px 14px 16px;border-radius:8px;min-width:0}
+    fieldset label{margin-top:8px}legend{color:var(--green);font-weight:600;padding:0 5px}
+    input{min-width:0}dialog{max-height:90dvh;overflow-y:auto}.dialog-actions{justify-content:flex-end}
+
+
+    @media(min-width:761px){tbody:hover{background:#171717}}
+    @media(max-width:1000px){.shell{padding:0 25px}td,th{padding-left:14px;padding-right:14px}.provider{column-gap:6px}.overview{grid-template-columns:1fr 1fr 1.25fr}.stat{padding:16px}.zone{font-size:11px}}
+    @media(max-width:940px){.shell{padding:0 20px}.topbar{height:68px}main{padding-top:30px}h1{font-size:36px}.intro{display:block}.intro p{max-width:310px;font-size:14px}.zone{text-align:left;margin-top:16px}.zone strong{display:inline;margin-right:6px}.overview{grid-template-columns:1fr 1fr;gap:10px;margin:23px 0}.stat{padding:14px;gap:11px}.stat.note{grid-column:1/-1;padding:12px 14px}.stat .number{font-size:26px}.section-heading{display:block}.section-heading p{margin-top:4px}.tabs{margin-bottom:20px;width:100%}.tabs button{flex:1;padding:9px 12px}.table-wrap{border:0;background:none;overflow:visible}table,tbody{display:block}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}tbody{background:var(--paper);border:1px solid var(--line)!important;border-radius:12px;margin-bottom:12px;padding:17px}tr{display:grid;grid-template-columns:1.1fr .85fr 1fr;column-gap:12px}td{display:block;padding:14px 0;min-width:0}td.provider-cell{grid-column:1/-1;padding:0 0 10px}.cell-label{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:8px}.limit-name,.reset,.unknown{font-size:12px}tbody tr+tr td{border-top:1px solid var(--line)}.table-note{padding-top:0;display:block}.table-note>span{display:block;margin-top:7px}.context{margin-top:15px}footer{display:block;margin-top:22px}footer span{display:block;margin:4px 0}}
+    @media(max-width:940px){
+      .table-wrap tbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);column-gap:8px;padding:12px}
+      tbody tr{display:contents}.table-wrap td{order:1;padding:5px 0}
+      .table-wrap .provider-cell{order:0;padding:3px 0 8px}
+      .cell-label{margin-bottom:2px}.table-wrap .quota-extra,.table-wrap .updated{grid-column:1/-1;order:2;border-top:1px solid var(--line)}
+      .table-wrap .updated{order:3}.meter{gap:4px}
+      .table-wrap.credit-tables tbody{display:block}
+      .credit-tables tr{display:grid;align-items:start;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px}
+      .credit-tables tr+tr{margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
+      .table-wrap.credit-tables td{order:0;border-top:0}
+      .table-wrap.credit-tables .updated{grid-column:auto;border-top:0}
+      #monthly-table .updated,#one-time-table .updated{grid-column:1/-1}
+    }
+    @media(prefers-reduced-motion:no-preference){button{transition:background .15s}dialog[open]{animation:appear .15s ease-out}@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar"><div class="brand"><span class="mark" aria-hidden="true">u</span> AI Usage Dashboard</div><span id="demo-note" class="zone" hidden>Demo data</span></header>
+    <main>
+      <div class="intro">
+        <div><h1>Usage overview</h1><p>Subscription limits, API balances and credits. Reload to see new readings.</p></div>
+        <div class="zone"><strong>Time zone: <span id="display-time-zone">UTC</span></strong></div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Allowance type"><button id="subscriptions-tab" role="tab" aria-selected="true" aria-controls="subscriptions" tabindex="0">Subscriptions <span class="count" id="subscription-count"></span></button><button id="apis-tab" role="tab" aria-selected="false" aria-controls="apis" tabindex="-1">All APIs <span class="count" id="api-count"></span></button></div>
+      <section id="subscriptions" role="tabpanel" aria-labelledby="subscriptions-tab" tabindex="0">
+        <div class="section-heading"><h2>Subscription allowances</h2><p>Available resets are listed by expiry.</p></div><div class="table-wrap" id="subscription-table"></div>
+        <section class="allowance-section" aria-labelledby="monthly-heading"><div class="section-heading"><h2 id="monthly-heading">Monthly credits</h2></div><div class="table-wrap credit-tables" id="monthly-table"></div></section>
+        <section class="allowance-section" id="one-time-section" aria-labelledby="one-time-heading" hidden><div class="section-heading"><h2 id="one-time-heading">One-time credits and codes</h2></div><div class="table-wrap credit-tables" id="one-time-table"></div></section>
+      </section>
+      <section id="apis" role="tabpanel" aria-labelledby="apis-tab" tabindex="0" hidden><div class="section-heading"><h2>API allowances</h2></div><div class="table-wrap credit-tables" id="api-table"></div></section>
+      <div class="table-note">A dash means the value is unknown. API balances refresh every six hours and organization spending daily.</div>
+      <div class="notice" role="status" aria-live="polite" id="notice"></div>
+      <noscript><p>Enable JavaScript to view the dashboard.</p></noscript>
+    </main>
+  </div>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="edit-form">
+      <h2 id="editor-title"></h2>
+      <p>Manual entries are saved in this browser and fill gaps in provider readings. Enter dates and times in the displayed time zone.</p>
+      <label for="login">Login</label>
+      <input id="login" maxlength="160" type="text" autocomplete="off" spellcheck="false">
+      <div id="edit-windows"></div>
+      <fieldset id="edit-resets"><legend>Available resets</legend>
+        <label for="resets">Resets you can use</label>
+        <input id="resets" type="number" min="0" max="9007199254740991" step="1">
+        <label for="expiry">First expiry</label>
+        <input id="expiry" type="datetime-local">
+      </fieldset>
+      <div id="dialog-error" class="dialog-error" role="alert"></div>
+      <div class="dialog-actions"><button type="button" id="cancel">Cancel</button><button class="primary" type="submit">Save locally</button></div>
+    </form>
+  </dialog>
+  <script type="application/json" id="usage-snapshot">{}</script>
+  <script type="application/json" id="private-accounts">{}</script>
+  <script>
+    'use strict';
+    // Reference labels only. Each window keeps its own independent values.
+    const windowRow = (name, note) => ({name, note, remaining: null, resetsAt: null});
+    const subscriptionCatalog = [
+      {id:'chatgpt-pro',name:'ChatGPT',plan:'Pro · Codex',rows:[windowRow('Weekly','Size not recorded'),windowRow('Five-hour','Size not recorded')]},
+      {id:'claude',name:'Claude',plan:'Direct plan unconfirmed',rows:[windowRow('Weekly','Limit unconfirmed'),windowRow('Five-hour','Limit unconfirmed')]},
+      {id:'google',name:'Google',plan:'AI Pro',rows:[windowRow('Weekly','Size not recorded'),windowRow('Five-hour','Size not recorded')]},
+      // The second AI Pro account; its login comes from the private template.
+      {id:'google-secondary',name:'Google',plan:'AI Pro',rows:[windowRow('Weekly','Size not recorded'),windowRow('Five-hour','Size not recorded')]},
+      {id:'devin',name:'Devin',bare:true,plan:'Plan unconfirmed',rows:[windowRow('Unconfirmed','Allowance not recorded')]},
+      {id:'grokbot',name:'X/GrokBot',bare:true,plan:'X Premium+ linked',rows:[windowRow('Weekly','Size not recorded')]},
+      {id:'cursor',name:'Cursor',plan:'Pro',rows:[windowRow('Monthly','Cursor Models pool'),windowRow('Monthly','Other Models · provider prices')]},
+      {id:'zai',name:'ZAI',plan:'GLM Coding Plan · tier unconfirmed',rows:[windowRow('Weekly','Size not recorded'),windowRow('Five-hour','Size not recorded')]}
+    ];
+    const apiCatalog = [
+      {id:'v0-api',name:'Vercel v0',plan:'v0 credits',rows:[windowRow('Monthly','Plan credits')]},
+      {id:'x-app-api',name:'X API',plan:'Second developer app',rows:[windowRow('Credit balance','Developer account')]},
+      {id:'openai-api',name:'OpenAI',plan:'ChatGPT · direct API',rows:[windowRow('Metered','Separate from Pro / Plus')]},
+      {id:'runway-api',name:'Runway',plan:'Direct API',rows:[windowRow('Credits','Separate from web credits')]},
+      {id:'elevenlabs-api',name:'ElevenLabs',plan:'Creator · shared allowance',rows:[windowRow('Characters / credits','Shared with subscription')]},
+      {id:'tavily-api',name:'Tavily',plan:'Research API',rows:[windowRow('Not recorded','Budget unconfirmed')]},
+      {id:'firecrawl-api',name:'Firecrawl',plan:'Crawl & extract API',rows:[windowRow('Not recorded','Budget unconfirmed')]},
+      {id:'anthropic-api',name:'Anthropic',plan:'Claude · direct API',rows:[windowRow('Metered','Separate from Claude plan')]},
+      {id:'x-api',name:'X API',plan:'Social platform',rows:[windowRow('Not recorded','Separate from X/GrokBot')]}
+    ];
+    let privateAccounts = {};
+    try {
+      const labels = JSON.parse(document.querySelector('#private-accounts').textContent);
+      if (labels && typeof labels === 'object' && !Array.isArray(labels)) privateAccounts = labels;
+    } catch {
+      document.querySelector('#notice').textContent = 'Private account labels could not be read. Showing the default labels.';
+    }
+    const html = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    function readValue(key) {
+      try { return JSON.parse(localStorage.getItem(key)) || {}; }
+      catch { return {}; }
+    }
+    const hidden = new Set(Array.isArray(privateAccounts.hiddenProviders) ? privateAccounts.hiddenProviders : []);
+    const subscriptions = subscriptionCatalog.filter(account => !hidden.has(account.id));
+    const apis = apiCatalog.filter(account => !hidden.has(account.id));
+    let timeZone = 'UTC';
+    try {
+      timeZone = new Intl.DateTimeFormat('en',{timeZone:privateAccounts.timeZone}).resolvedOptions().timeZone;
+    } catch { /* Use UTC for an invalid configured timezone. */ }
+    if (privateAccounts.demo === true) {
+      const note = document.querySelector('#demo-note');
+      if (note) note.hidden = false;
+    }
+    const zoneLabel = document.querySelector('#display-time-zone');
+    if (zoneLabel) zoneLabel.textContent = timeZone.replaceAll('_',' ');
+
+    let snapshot = {};
+    try {
+      snapshot = JSON.parse(document.querySelector('#usage-snapshot').textContent).accounts || {};
+    } catch {
+      document.querySelector('#notice').textContent = 'The usage snapshot could not be read.';
+    }
+    const keyFor = id => 'usage-overview.account.' + id;
+    function savedAccount(account) {
+      return readValue(keyFor(account.id));
+    }
+    function displayedLogin(account, saved) {
+      const base = configuredLogin(account);
+      return Object.hasOwn(saved,'login') ? saved.login || base : base;
+    }
+    function configuredLogin(account) {
+      return configText(privateAccounts[account.id]?.login) || snapshot[account.id]?.data?.login || account.login;
+    }
+    function shortLogin(login) {
+      if (typeof login !== 'string') return '';
+      const key = login.trim().toLowerCase();
+      return Object.hasOwn(privateAccounts.loginAliases || {},key) ? privateAccounts.loginAliases[key] : login;
+    }
+    const calendar = {day:'2-digit',month:'2-digit'};
+    const cityDate = new Intl.DateTimeFormat('en-US',{...calendar,timeZone});
+    const cityTime = new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone});
+    function formatReset(timestamp) {
+      if (!timestamp) return null;
+      // Require an explicit offset: a device's local timezone must never decide a reset.
+      if (!/(Z|[+-]\d{2}:\d{2})$/.test(timestamp) || Number.isNaN(Date.parse(timestamp))) return null;
+      const date = new Date(timestamp);
+      return {date:cityDate.format(date), time:cityTime.format(date)};
+    }
+    const dateFormat = new Intl.DateTimeFormat('en-US',{...calendar,timeZone:'UTC'});
+    function observationDate(value) {
+      if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return '';
+      const date = new Date(value+'T00:00:00Z');
+      return Number.isFinite(date.getTime()) && date.toISOString().slice(0,10) === value ? dateFormat.format(date) : '';
+    }
+    function dateCell(on, style='') {
+      let date = observationDate(on);
+      if (!date) return '';
+      if (style === 'weekday') {
+        const days = cityDaysUntil(on,Date.now());
+        if (days >= 0 && days < 7) date = cityWeekday.format(cityWallTime(on+'T00:00'));
+      }
+      return '<time class="reset" datetime="'+html(on)+'">'+html(date)+'</time>';
+    }
+    const unknown = '<span class="unknown">—</span>';
+    const cityWeekday = new Intl.DateTimeFormat('en-US',{weekday:'short',timeZone});
+    function timeCell(manual, instant, style='') {
+      // The form captures display time zone wall time, regardless of the device time zone.
+      let display = formatReset(instant);
+      let dateTime = instant, at = Date.parse(instant);
+      if (typeof manual === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(manual)) {
+        const calendarDate = new Date(manual.slice(0,10) + 'T00:00:00Z');
+        if (Number.isFinite(calendarDate.getTime())) {
+          display = {date:dateFormat.format(calendarDate), time:manual.slice(11)};
+          dateTime = manual;
+          at = cityWallTime(manual);
+        }
+      }
+      if (!display) return unknown;
+      // A 5-hour reset shows only its time, and a weekly reset its weekday, while that cannot be mistaken.
+      const left = at - Date.now();
+      if (style === 'time' && left > 0 && left < DAY) display.date = '';
+      if (style === 'weekday' && left > 0 && left < 7*DAY) display.date = cityWeekday.format(at);
+      return '<time class="reset" datetime="'+html(dateTime)+'">'+(display.date ? html(display.date)+' ' : '')
+        +'<span class="clock">'+html(display.time)+'</span></time>';
+    }
+    function resetStyle(row) {
+      const rank = windowRank(row);
+      return rank === 1 ? 'time' : rank === 0 ? 'weekday' : '';
+    }
+    function remainingCell(value) {
+      const known = Number.isFinite(value) && value >= 0 && value <= 100;
+      const tone = !known ? '' : value < 10 ? ' critical' : value < 30 ? ' low' : '';
+      const bar = known ? '<span class="track known" aria-hidden="true"><span style="width:'+value+'%"></span></span>'
+        : '<span class="track" aria-hidden="true"></span>';
+      return '<span class="meter'+tone+'">'+bar+'<span class="remaining">'+(known ? value+'%' : '—')+'</span></span>';
+    }
+    function cell(label, contents, attrs='') {
+      return '<td '+attrs+'><span class="cell-label">'+html(label)+'</span>'+contents+'</td>';
+    }
+    function amountText(value) {
+      // Every amount the providers report is in US dollars, shown in whole dollars as $13. Round thousands show as 10k.
+      if (typeof value !== 'string') return value;
+      const suffixes = ['k','M','B'];
+      return value
+        .replace(/(\d[\d,]*(?:\.\d+)?) of (\d[\d,]*(?:\.\d+)?) USD\b/g,'$$$1 of $$$2')
+        .replace(/(\d[\d,]*(?:\.\d+)?) ?USD\b/g,'$$$1').replace(/\bUSD ?(?=\d)/g,'$$')
+        .replace(/\$(\d[\d,]*(?:\.\d+)?)/g,(match,amount) => '$'+Math.round(Number(amount.replace(/,/g,''))).toLocaleString('en-US'))
+        .replace(/(?<![\d,.])(\d{1,3})((?:,000)+)(?!\d|[.,]\d)/g,(match,lead,zeros) => lead+(suffixes[zeros.length/4-1] ?? zeros))
+        .replace(/ per month\b/g,'/mo');
+    }
+    function small(value, className='') {
+      return value ? '<span class="sub '+className+'">'+html(amountText(value))+'</span>' : '';
+    }
+    function providerText(value) {
+      // Providers may include a calendar-only billing date in the row text.
+      return value?.replace(/\b\d{4}-\d{2}-\d{2}\b/g,date=>observationDate(date) || date);
+    }
+    function providerDetail(value, className='') {
+      return small(providerText(value),className);
+    }
+    function configText(value) {
+      return typeof value === 'string' ? value.trim() : '';
+    }
+    function localDate(value) {
+      const d = formatReset(value);
+      return d ? d.date+' · '+d.time : '';
+    }
+    function sourceStatus(record, grantSource) {
+      const parts = [];
+      if (record.lastSuccess) parts.push(small(localDate(record.lastSuccess)));
+      if (record.error) {
+        parts.push(small(record.error));
+        if (!record.lastSuccess) parts.push(small('Checked '+localDate(record.lastAttempt)));
+      }
+      if (!parts.length) parts.push(small('Awaiting first check'));
+      if (grantSource) parts.push(small(grantSource));
+      return parts.join('');
+    }
+    function windowRank(row) {
+      if (/weekly|7.day/i.test(row.name)) return 0;
+      if (/five.hour|5.hour/i.test(row.name)) return 1;
+      return 2;
+    }
+    function usageWindows(account, live, saved) {
+      if (!live.rows?.length) return account.rows.map((row,i)=>({row,manual:saved.windows?.[i] || {}}));
+      const windows = live.rows.map(row=>({row,manual:{}}));
+      const key = name => name.toLowerCase().replace(/five[ -]?hour|5[ -]?hour/g,'5h').trim();
+      account.rows.forEach((row,i) => {
+        const manual = saved.windows?.[i];
+        if (!manual || (manual.remaining == null && !manual.resetsAt)) return;
+        const matches = windows.filter(entry => key(entry.row.name) === key(row.name));
+        const exact = matches.filter(entry => entry.row.note && entry.row.note === row.note);
+        const unambiguous = matches.length === 1 && account.rows.filter(r=>key(r.name) === key(row.name)).length === 1;
+        const target = exact.length === 1 ? exact[0] : unambiguous ? matches[0] : null;
+        if (target) target.manual = manual;
+        else windows.push({row,manual});
+      });
+      return windows.sort((a,b)=>windowRank(a.row)-windowRank(b.row));
+    }
+    function groupSharedResets(windows, ranks, fullNote, childNote) {
+      for (const rank of ranks) {
+        const matches = (entry, note) => windowRank(entry.row) === rank && (entry.row.note || '').toLowerCase() === note;
+        const full = windows.find(entry => matches(entry,fullNote));
+        const childIndex = windows.findIndex(entry => matches(entry,childNote));
+        if (!full || childIndex === -1) continue;
+        const [child] = windows.splice(childIndex,1);
+        if (!full.row.resetsAt && child.row.resetsAt) full.row = {...full.row,resetsAt:child.row.resetsAt};
+        windows.splice(windows.indexOf(full)+1,0,{...child,sharedReset:true});
+      }
+    }
+    function typedGrants(items,total) {
+      const sorted = items.filter(item => item && Number.isSafeInteger(item.count) && item.count > 0 &&
+        (!item.expiry || (formatReset(item.expiry) && Date.parse(item.expiry) > Date.now())))
+        .sort((a,b)=>(a.expiry ? Date.parse(a.expiry) : Infinity)-(b.expiry ? Date.parse(b.expiry) : Infinity));
+      const lines = sorted.map(item => {
+        const type = ['Full','Fable Only'].includes(item.type) ? item.type : 'Reset';
+        const count = item.count > 1 ? ' ×'+item.count : '';
+        const expiry = item.expiry ? timeCell('',item.expiry) : 'No expiry';
+        return '<div class="grant">'+tone(type+count+' '+expiry,item.expiry ? [{at:item.expiry}] : [])+'</div>';
+      });
+      // The provider can return fewer credit details than its aggregate count.
+      const reported = items.reduce((n,item)=>n+(Number.isSafeInteger(item?.count) ? item.count : 0),0);
+      if (Number.isSafeInteger(total) && total > reported) {
+        const missing = total - reported;
+        lines.push('<div class="grant">'+tone('Reset'+(missing > 1 ? ' ×'+missing : '')+' Expiry unknown',[])+'</div>');
+      }
+      const expired = items.filter(item=>formatReset(item?.expiry) && Date.parse(item.expiry)<=Date.now())
+        .reduce((n,item)=>n+(Number.isSafeInteger(item.count) ? item.count : 0),0);
+      if (expired) lines.push(small(expired+' expired since last reading'));
+      return lines.join('') || '—';
+    }
+    function resetDetails(account,live,saved) {
+      const observed = privateAccounts[account.id]?.grants || {};
+      let count = live.resets, expiry = live.expiry, manual = '', source = '', items = live.grants, recorded = false;
+      if (!Number.isInteger(count) && !items?.length && !expiry) {
+        if (Number.isInteger(saved.resets) || saved.expiry) {
+          count = saved.resets;
+          manual = saved.expiry;
+          source = 'Manual entry';
+        } else if (observed.items?.some(item=>Date.parse(item.expiry)>Date.now()) || Date.parse(observed.expiry)>Date.now()) {
+          count = observed.resets;
+          expiry = observed.expiry;
+          items = observed.items;
+          recorded = true;
+        }
+      }
+      if (count === 0) return {content:'0',source,recorded};
+      if (items?.length) return {content:typedGrants(items,count),source,recorded};
+      const number = Number.isSafeInteger(count) && count > 0 ? count+' available' : '';
+      const when = expiry || manual ? tone('First expiry '+timeCell(manual,expiry),[expiry ? {at:expiry} : {wall:manual}]) : '';
+      return {content:(number && when ? number+'<br>'+when : number || when || '—'),source,recorded};
+    }
+    function expiryLine(when, amount) {
+      return '<div class="grant">'+(amount ? '<strong>'+html(amountText(amount))+'</strong> ' : '')+when+'</div>';
+    }
+    function apiExpiry(row) {
+      const instants = (row.expiries || []).filter(item => formatReset(item?.at));
+      const dates = (row.expiryDates || []).filter(item => observationDate(item?.on));
+      const lines = instants.map(item => expiryLine(timeCell('',item.at),item.amount));
+      if (observationDate(row.expiresOn) && !dates.some(item => item.on === row.expiresOn)) {
+        lines.push(expiryLine(dateCell(row.expiresOn)));
+      }
+      lines.push(...dates.map(item => expiryLine(dateCell(item.on),item.amount)));
+      return lines.join('') || unknown;
+    }
+    // A reset or expiry: {at} is an offset timestamp, {wall} a display time zone wall time, {on} a calendar date.
+    function resetTarget(row, manual, accountId) {
+      const expectedDay = privateAccounts[accountId]?.monthlyRenewalDay;
+      if (!row.resetsAt && !manual.resetsAt && accountId === 'openai-api' && row.name === 'Monthly'
+          && observationDate(row.expiresOn) && expectedDay === Number(row.expiresOn.slice(-2))) {
+        return {on:row.expiresOn,note:'Expected renewal'};
+      }
+      let reset = row.resetsAt;
+      if (accountId === 'anthropic-api' && row.name === 'Promotional' && reset) {
+        // Older readers also wrote the earliest promotional expiry as a reset.
+        const expiries = (row.expiries || []).filter(item => formatReset(item?.at));
+        if (Date.parse(reset) === Math.min(...expiries.map(item => Date.parse(item.at)))) reset = null;
+      }
+      if (reset) return {at:reset};
+      return manual.resetsAt ? {wall:manual.resetsAt,note:'Manual entry'} : {};
+    }
+    function creditResetTarget(credit) {
+      return credit.resetsAt ? {at:credit.resetsAt} : credit.renewsOn ? {on:credit.renewsOn} : {};
+    }
+    function expiryTargets(row) {
+      const dates = [row.expiresOn,...(row.expiryDates || []).map(item => item?.on)];
+      return [...(row.expiries || []).map(item => ({at:item?.at})),...dates.map(on => ({on}))];
+    }
+    function targetCell(target, style='') {
+      const time = target.on ? dateCell(target.on,style) || unknown : timeCell(target.wall || '',target.at,style);
+      // A label wraps together with its time.
+      const labelled = target.label ? '<span class="labelled-reset"><span class="reset-label">'+html(target.label)+'</span> '+time+'</span>' : time;
+      return labelled+small(target.note);
+    }
+    function windowTime(row, manual, accountId) {
+      return targetCell(resetTarget(row,manual,accountId),resetStyle(row));
+    }
+    const cityParts = new Intl.DateTimeFormat('en-US',{timeZone,hourCycle:'h23',
+      year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+    const cityClock = instant => Object.fromEntries(cityParts.formatToParts(instant).map(({type,value}) => [type,value]));
+    function cityWallTime(wall) {
+      // Check the offsets on both sides of a possible daylight-saving transition.
+      if (typeof wall !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(wall)) return NaN;
+      const guess = Date.parse(wall+':00Z');
+      if (!Number.isFinite(guess) || new Date(guess).toISOString().slice(0,16) !== wall) return NaN;
+      const minute = at => {
+        const part = cityClock(at);
+        return Date.UTC(+part.year,part.month-1,+part.day,+part.hour,+part.minute);
+      };
+      const candidates = [guess-DAY,guess+DAY].map(at => guess+at-minute(at));
+      const matching = candidates.filter(at => minute(at) === guess);
+      return matching.length ? Math.min(...matching) : NaN;
+    }
+    function deadline(target) {
+      if (!target) return null;
+      if (target.on) return observationDate(target.on) ? {on:target.on} : null;
+      const at = target.wall ? cityWallTime(target.wall) : formatReset(target.at) ? Date.parse(target.at) : NaN;
+      return Number.isFinite(at) ? {at} : null;
+    }
+    // Days shown at which the countdown turns pale yellow, pale red and solid red. Five-hour windows stay uncolored.
+    const countdownScales = {subscription:[3,2,1],api:[5,3,1],plain:[-1,-1,-1]};
+    const MINUTE = 6e4, HOUR = 60*MINUTE, DAY = 24*HOUR;
+    const plural = (count, unit) => count+' '+unit+(count === 1 ? '' : 's');
+    function cityDaysUntil(on, now) {
+      const today = cityClock(now);
+      return (Date.parse(on+'T00:00:00Z') - Date.UTC(+today.year,today.month-1,+today.day))/DAY;
+    }
+    function countdownState(time, scale, now=Date.now()) {
+      let days, text;
+      if (time.on) {
+        // A calendar-only date counts whole days in display time zone.
+        days = cityDaysUntil(time.on,now);
+        if (!(days >= 0)) return null;
+        text = days > 1 ? plural(days,'day') : days ? 'Tomorrow' : 'Today';
+      } else {
+        const left = time.at - now;
+        if (!(left > 0)) return null;
+        days = Math.floor(left/DAY);
+        const hours = Math.floor(left/HOUR), minutes = Math.floor(left%HOUR/MINUTE);
+        text = days > 1 ? plural(days,'day') : left >= 6*HOUR || (hours && !minutes) ? hours+' hr'
+          : (hours ? hours+' hr ' : '')+Math.max(1,minutes)+' min';
+      }
+      const [near, soon, urgent] = countdownScales[scale];
+      const level = days <= urgent ? 'urgent' : days <= soon ? 'soon' : days <= near ? 'near' : '';
+      return {text, level};
+    }
+    // A calendar-only date can last all day, so a timed reset earlier that day comes first.
+    const timeEnd = time => {
+      if (!time.on) return time.at;
+      const nextDay = new Date(Date.parse(time.on+'T00:00:00Z')+DAY).toISOString().slice(0,10);
+      return cityWallTime(nextDay+'T00:00');
+    };
+    function nextTime(times, now=Date.now()) {
+      return times.filter(time => time && countdownState(time,'api',now)).sort((a,b) => timeEnd(a)-timeEnd(b))[0] || null;
+    }
+    function tone(content, targets, now=Date.now()) {
+      // Manual reset lines take the All APIs countdown colors as their expiry approaches.
+      const time = nextTime(targets.map(deadline),now);
+      return '<span class="tone '+(time ? countdownState(time,'api',now).level : '')+'">'+content+'</span>';
+    }
+    function soonest(targets, now=Date.now()) {
+      return nextTime(targets.map(deadline),now);
+    }
+    function countdown(targets, scale, now=Date.now()) {
+      const time = nextTime(targets.map(deadline),now);
+      const state = time && countdownState(time,scale,now);
+      return state ? '<span class="countdown '+state.level+'">'+html(state.text)+'</span>' : '';
+    }
+    function creditBalanceExpiry(account, live) {
+      if (account.id !== 'chatgpt-pro' || !live.balance || live.balance === 'Unlimited credits') return '';
+      const date = privateAccounts[account.id]?.creditBalanceExpiresOn;
+      const display = observationDate(date);
+      if (!display) return '';
+      return '<time class="reset" datetime="'+html(date)+'">Expire '+html(display)+'</time>';
+    }
+    const monthlyNames = new Map([
+      ['elevenlabs-api','Monthly'], ['tavily-api','Billing cycle'], ['firecrawl-api','Billing period'],
+      ['anthropic-api','Monthly'], ['openai-api','Monthly'], ['v0-api','Monthly']
+    ]);
+    const creditKey = name => name.trim().toLowerCase();
+    function privateCredits(key) {
+      if (!Array.isArray(privateAccounts[key])) return [];
+      return privateAccounts[key].flatMap(entry => {
+        if (hidden.has(entry?.accountId)) return [];
+        const name = configText(entry?.name);
+        const provider = configText(entry?.provider);
+        const accountId = configText(entry?.accountId);
+        if (!name || !observationDate(entry.observedOn) || (!accountId && !provider)) return [];
+        if (entry.accountId !== undefined && !/^[a-z0-9]+(?:-[a-z0-9]+)*-api$/.test(accountId)) return [];
+        return [{
+          accountId, name, provider, observedOn: entry.observedOn, providerChecked: entry.source === 'provider',
+          plan: configText(entry.plan), login: configText(entry.login), note: configText(entry.note),
+          grantAmount: configText(entry.grantAmount), observedRemaining: configText(entry.observedRemaining),
+          expiresOn: observationDate(entry.expiresOn) ? entry.expiresOn : '',
+          redeemBy: observationDate(entry.redeemBy) ? entry.redeemBy : '',
+          renewsOn: observationDate(entry.renewsOn) ? entry.renewsOn : '',
+          resetsAt: formatReset(configText(entry.resetsAt)) ? entry.resetsAt.trim() : ''
+        }];
+      });
+    }
+    const monthlyCredits = privateCredits('monthlyCredits');
+    const oneTimeCredits = privateCredits('oneTimeCredits');
+    const apiCredits = new Map();
+    for (const [credits, monthly] of [[monthlyCredits,true],[oneTimeCredits,false]]) {
+      for (const credit of credits.filter(entry => entry.accountId)) {
+        let account = apis.find(item => item.id === credit.accountId);
+        if (!account) {
+          if (!credit.provider) continue;
+          account = {...credit,id:credit.accountId,name:credit.provider,rows:[]};
+          apis.push(account);
+        }
+        const entries = apiCredits.get(account.id) || [];
+        if (entries.some(entry => creditKey(entry.name) === creditKey(credit.name))) continue;
+        apiCredits.set(account.id,[...entries,{...credit,monthly}]);
+      }
+    }
+    const accounts = [...subscriptions,...apis];
+
+    function monthlyWindows(account, live) {
+      if (account.id === 'elevenlabs-api') {
+        const plan = live.plan || configText(privateAccounts[account.id]?.plan) || account.plan;
+        if (/\bfree\b/i.test(plan)) return [];
+      }
+      return (live.rows || [])
+        .filter(row => row.name === monthlyNames.get(account.id))
+        .map(row => account.id === 'firecrawl-api'
+          // The team balance and its overage status cover purchased credits as well.
+          ? {row:{...row,note:null,size:row.amount,amount:null},manual:{},unknownPlanBalance:row.remaining == null}
+          : {row,manual:{}});
+    }
+    function creditWindow(credit) {
+      const {name, note, expiresOn} = credit;
+      return {row:{name,note,expiresOn},manual:{},credit};
+    }
+    function publishedCredits(account, live, view) {
+      const liveRows = live.rows?.length ? live.rows : live.balance ? account.rows : [];
+      return (apiCredits.get(account.id) || []).filter(credit =>
+        (view !== 'monthly' || credit.monthly) &&
+        !liveRows.some(row => creditKey(row.name) === creditKey(credit.name)));
+    }
+    const cityDay = new Intl.DateTimeFormat('sv-SE',{timeZone,year:'numeric',month:'2-digit',day:'2-digit'});
+    function expired(on) {
+      return Boolean(on && on < cityDay.format(new Date()));
+    }
+    function creditAmount(credit) {
+      const cycleEnded = credit.monthly && ((credit.renewsOn && credit.renewsOn <= cityDay.format(new Date()))
+        || (credit.resetsAt && Date.parse(credit.resetsAt) <= Date.now()));
+      if (credit.redeemBy && !credit.observedRemaining) return unknown;
+      if (credit.observedRemaining && !expired(credit.expiresOn) && !cycleEnded) {
+        // "$10 offer listed" shows as "$10".
+        return '<span class="balance">'+html(amountText(credit.observedRemaining).replace(/\s+offers? listed\b/i,''))+'</span>';
+      }
+      return small('Unknown');
+    }
+    function creditSource(credit) {
+      const status = expired(credit.expiresOn) ? 'Expired · dated note'
+        : expired(credit.redeemBy) ? 'Redemption deadline passed' : '';
+      return small((credit.providerChecked ? '' : 'User ')+observationDate(credit.observedOn))+small(status);
+    }
+    function creditDate(label, on) {
+      const date = dateCell(on);
+      return date ? '<div class="grant">'+label+' '+date+'</div>' : '';
+    }
+    function creditSize(credit) {
+      return credit.grantAmount && credit.grantAmount+(credit.monthly ? '/mo' : ' grant');
+    }
+    function creditDates(credit, showExpiry) {
+      return creditDate('Redeem by',credit.redeemBy) + (showExpiry ? creditDate('Credit expires',credit.expiresOn) : '');
+    }
+    function planRenewal(account) {
+      const renewal = privateAccounts[account.id]?.renewal;
+      if (!renewal || !['renews','cancels'].includes(renewal.status)) return '';
+      const date = observationDate(renewal.on);
+      const action = renewal.status === 'renews' ? 'Renews' : 'Cancels';
+      const pastLabel = renewal.status === 'renews' ? 'Renewal date' : 'Cancellation date';
+      return date ? (expired(renewal.on) ? pastLabel+' '+date : action+' on '+date) : action;
+    }
+    function cancellationDate(account) {
+      const renewal = privateAccounts[account.id]?.renewal;
+      return renewal?.status === 'cancels' && observationDate(renewal.on) ? renewal.on : '';
+    }
+    function targetDay(target) {
+      // The display time zone calendar day of a reset target.
+      if (target.on) return target.on;
+      if (target.wall) return target.wall.slice(0,10);
+      return formatReset(target.at) ? cityDay.format(new Date(target.at)) : '';
+    }
+    function providerCell(account, plan, login, notes=[], toggle='', edit='') {
+      // One line: the provider, its plan, its login, then other account notes.
+      const text = value => '<span class="sub">'+html(amountText(value))+'</span>';
+      const parts = [plan && text(plan),login && '<span class="login-value">'+html(login)+'</span>',...notes.filter(Boolean).map(text)];
+      return '<div class="provider"><strong>'+(toggle || html(account.name))+'</strong>'
+        +parts.filter(Boolean).join('<span class="sub" aria-hidden="true">·</span>')+edit+'</div>';
+    }
+    const limitName = name => String(name).replace(/\bfive-hour\b/gi,'5-hour');
+    const expandedFiveHour = new Set();
+    // Both Google AI Pro accounts read the same Antigravity /usage report.
+    const googleAccounts = new Set(['google','google-secondary']);
+    function limitDetail(account, view, row, credit) {
+      const note = ['Size not recorded','Limit unconfirmed','Allowance not recorded','Separate Plus allowance','Budget unconfirmed'].includes(row.note) ? '' : row.note || '';
+      if (account.id === 'grokbot') return [note.replace(/^Grok Bot(?: · |$)/,'')];
+      if (view === 'subscription') return [googleAccounts.has(account.id) ? note.replace(/\s+models$/i,'') : note];
+      // Monthly credits and All APIs keep the limit short: the allowance size, Estimated for estimated figures,
+      // and only the parts of a provider note with a figure or a warning. Private records show their size instead.
+      const parts = credit ? [] : note.split(' · ');
+      const figures = parts.filter(part => /\d/.test(part) && !noteAlert.test(part)).join(' · ');
+      return [!credit && /\bestimated\b/i.test(note) ? 'Estimated' : '',row.size,figures,
+        ...parts.filter(part => noteAlert.test(part)).map(warning => ({warning}))];
+    }
+    function limitLine(name, details) {
+      // The limit and its details share one line, such as "Weekly – Gemini".
+      const label = limitName(name);
+      const text = value => html(amountText(providerText(value)));
+      const parts = details.filter(Boolean).map(part => part.warning ? '<span class="warning">'+text(part.warning)+'</span>' : text(part));
+      return '<span class="limit-name">'+html(label)+(parts.length
+        ? '<span class="limit-detail">'+(label ? ' – ' : '')+parts.join(' · ')+'</span>' : '')+'</span>';
+    }
+    const noteAlert = /overage|beyond these credits|check billing|record a new billing reading|^subscription /i;
+    function ordersReset(view, row, credit) {
+      // Monthly credits rows already represent monthly resets.
+      if (view === 'monthly') return true;
+      if (view === 'api') return windowRank(row) !== 1 && !/\b(daily|hourly)\b/i.test(row.name);
+      return credit ? credit.monthly : windowRank(row) === 0 || /\bmonth|\bbilling (cycle|period)\b/i.test(row.name);
+    }
+    function accountSection(account, view, standaloneCredits) {
+      // The provider's rows and the end of its next reset for ordering providers.
+      const subscription = view === 'subscription';
+      const monthly = view === 'monthly';
+      const api = view === 'api';
+      const saved = account.id ? savedAccount(account) : {};
+      const record = snapshot[account.id] || {};
+      const live = record.data || {};
+      const login = shortLogin(account.id ? displayedLogin(account,saved) : account.login);
+      const grants = subscription ? resetDetails(account,live,saved) : null;
+      const credits = standaloneCredits || publishedCredits(account,live,view);
+      let windows = monthly ? monthlyWindows(account,live) : usageWindows(account,live,saved);
+      // The pencil appears only where the account relies on manual entry instead of a working connection.
+      const manualEntry = !live.rows?.length && !live.balance || Boolean(grants?.source || grants?.recorded)
+        || (account.id && login !== shortLogin(configuredLogin(account)))
+        || windows.some(({row,manual}) => row.remaining == null && Number.isFinite(manual.remaining) || !row.resetsAt && manual.resetsAt);
+      const hasFiveHour = subscription && windows.some(({row}) => windowRank(row) === 1);
+      const expanded = expandedFiveHour.has(account.id);
+      if (hasFiveHour && !expanded) {
+        windows = windows.filter(({row}) => windowRank(row) !== 1);
+        // Keep the provider and its toggle visible for an account with only a five-hour reading.
+        if (!windows.length) windows.push({row:{name:''},manual:{}});
+      }
+      if (api && !live.rows?.length && !live.balance) {
+        // A private row can replace a same-named empty placeholder.
+        for (const credit of credits) {
+          const empty = windows.findIndex(({row,manual}) =>
+            creditKey(row.name) === creditKey(credit.name) && manual.remaining == null && !manual.resetsAt);
+          if (empty !== -1) windows.splice(empty,1);
+        }
+      }
+      const providerWindows = windows.length;
+      windows.push(...credits.map(creditWindow));
+      if (!windows.length) return {html:'',next:Infinity};
+      if (googleAccounts.has(account.id)) groupSharedResets(windows,[0,1],'gemini models','claude and gpt models');
+      if (account.id === 'claude') groupSharedResets(windows,[0],'','fable only');
+      const balanceExpiry = subscription && creditBalanceExpiry(account,live);
+      const balance = !monthly && live.balance ? '<strong class="balance">'+html(amountText(live.balance))+'</strong>' : '';
+      // The account line spans every column; manual resets and Updated start beside the first limit.
+      const span = ' rowspan="'+(windows.length+(balanceExpiry ? 1 : 0))+'"';
+      const updatedSpan = ' rowspan="'+(providerWindows+(balanceExpiry ? 1 : 0))+'"';
+      const plan = configText(privateAccounts[account.id]?.plan) || live.plan || account.plan;
+      const targets = windows.map(({row,manual,credit}) => credit ? creditResetTarget(credit) : resetTarget(row,manual,account.id));
+      // Keep the recorded date under the provider name unless a reset carries the cancellation label.
+      const cancelsOn = subscription && account.bare ? cancellationDate(account) : '';
+      let cancelShown = false;
+      if (cancelsOn && !expired(cancelsOn)) {
+        targets.forEach((target,i) => {
+          if (!windows[i].sharedReset && targetDay(target) === cancelsOn) { target.label = 'Cancels'; cancelShown = true; }
+        });
+      }
+      const expiries = api ? windows.map(({row}) => expiryTargets(row)) : [];
+      const next = soonest(windows.flatMap(({row,sharedReset,credit},i) => {
+        const resets = !sharedReset && ordersReset(view,row,credit) ? [targets[i]] : [];
+        // Grant expiries still count on rows with short reset windows.
+        return api ? [...resets,...expiries[i]] : resets;
+      }));
+      const renewal = subscription && !cancelShown && (!account.bare || cancelsOn) ? planRenewal(account) : '';
+      const toggle = hasFiveHour ? '<button type="button" class="window-toggle" data-five-hour="'+html(account.id)
+        +'" aria-expanded="'+expanded+'" aria-label="'+html([account.name,login,'5-hour limits'].filter(Boolean).join(' '))
+        +'">'+html(account.name)+'<span aria-hidden="true"></span></button>' : '';
+      const edit = !monthly && manualEntry ? '<button type="button" class="edit" data-account="'+html(account.id)
+        +'" aria-label="Edit '+html(account.name+' '+plan)+'" title="Edit manual details"><svg viewBox="0 0 16 16" fill="none"'
+        +' stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        +'<path d="M10.8 2.7l2.5 2.5-7.8 7.8-3.2.7.7-3.2z"/><path d="M9.4 4.1l2.5 2.5"/></svg></button>' : '';
+      const provider = providerCell(account,account.bare ? '' : plan,login,[account.loginNote,renewal],toggle,edit);
+      const head = '<td class="provider-cell" colspan="'+(subscription ? 5 : api ? 6 : 4)+'">'+provider+'</td>';
+      const rows = windows.map(({row,manual,sharedReset,credit,unknownPlanBalance},i) => {
+        const cells = [];
+        const percent = row.remaining ?? manual.remaining;
+        // A provider row with no percent, amount or balance carries its reading in the note.
+        cells.push(cell('Usage',limitLine(row.name,[...limitDetail(account,view,row,credit),credit && creditSize(credit)])
+          +(credit ? creditDates(credit,monthly) : '')));
+        const isManual = row.remaining == null && Number.isFinite(manual.remaining);
+        let amount = unknownPlanBalance ? small('Unknown') : remainingCell(percent);
+        if (!i && balance && !balanceExpiry) {
+          amount = Number.isFinite(percent) ? amount+small(live.balance) : balance;
+        }
+        cells.push(cell('Remaining',credit ? creditAmount(credit)
+          : amount+providerDetail(row.amount)+(isManual ? small('Manual entry') : '')));
+        const reset = targets[i];
+        if (api) {
+          // One countdown per API row, to its next reset or expiry.
+          cells.push(cell('Time left',countdown([reset,...expiries[i]],'api') || unknown));
+          cells.push(cell('Expires',apiExpiry(row)));
+        }
+        cells.push(sharedReset ? '<td></td>'
+          : cell('Resets at',(api ? '' : countdown([reset],windowRank(row) === 1 ? 'plain' : 'subscription'))+targetCell(reset,resetStyle(row))));
+        if (credit) {
+          cells.push(cell('Updated',creditSource(credit),'class="updated"'));
+        } else if (!i) {
+          if (subscription) cells.push(cell('Manual resets',grants.content,'class="quota-extra"'+span));
+          cells.push(cell('Updated',sourceStatus(record,grants?.source),'class="updated"'+updatedSpan));
+        }
+        return (sharedReset ? '<tr class="continuation">' : '<tr>')+cells.join('')+'</tr>';
+      });
+      if (balanceExpiry) {
+        const expiry = countdown([{on:privateAccounts[account.id].creditBalanceExpiresOn}],'subscription');
+        rows.splice(1,0,'<tr class="continuation"><td></td>'+cell('Remaining',small(live.balance))+cell('Resets at',expiry+balanceExpiry)+'</tr>');
+      }
+      return {html:'<tbody aria-label="'+html(plan ? account.name+' '+plan : account.name)+'"><tr class="account">'+head+'</tr>'
+        +rows.join('')+'</tbody>',
+        next:next ? timeEnd(next) : Infinity};
+    }
+    function ordered(sections) {
+      // Soonest first; providers with no upcoming time keep their listed order at the end.
+      return sections.map((section,i) => ({...section,i})).sort((a,b) => (a.next-b.next) || (a.i-b.i))
+        .map(section => section.html).join('');
+    }
+    function renderTable(title, headings, rows) {
+      return '<table><caption>'+html(title)+'</caption><thead><tr>'+headings.map(name=>'<th scope="col">'+html(name)+'</th>').join('')+'</tr></thead>'+rows+'</table>';
+    }
+    function oneTimeRow(credit) {
+      const provider = providerCell({name:credit.provider},credit.plan,shortLogin(credit.login));
+      const name = '<span class="limit-name">'+html(credit.name)+'</span>'+small(credit.note)
+        +small(credit.grantAmount && credit.grantAmount+' grant');
+      const dates = creditDate('Redeem by',credit.redeemBy)+creditDate('Credit expires',credit.expiresOn);
+      return '<tbody><tr><td class="provider-cell">'+provider+'</td>'+cell('Credit or code',name)
+        +cell('Remaining',creditAmount(credit))+cell('Dates',dates || unknown)
+        +cell('Updated',creditSource(credit),'class="updated"')+'</tr></tbody>';
+    }
+    function render() {
+      const headings = ['Usage','Remaining'];
+      document.querySelector('#subscription-table').innerHTML = renderTable('Subscription allowances',
+        [...headings,'Resets at','Manual resets','Updated'],ordered(subscriptions.map(account => accountSection(account,'subscription'))));
+      document.querySelector('#api-table').innerHTML = renderTable('API allowances',
+        [...headings,'Time left','Expires','Resets at','Updated'],ordered(apis.map(account => accountSection(account,'api'))));
+      document.querySelector('#subscription-count').textContent = subscriptions.length;
+      document.querySelector('#api-count').textContent = apis.length;
+      const monthly = apis.map(account => accountSection(account,'monthly'));
+      const standalone = new Map();
+      for (const credit of monthlyCredits.filter(entry => !entry.accountId)) {
+        const key = JSON.stringify([credit.provider,credit.login,credit.plan]);
+        if (!standalone.has(key)) standalone.set(key,[]);
+        standalone.get(key).push({...credit,monthly:true});
+      }
+      for (const credits of standalone.values()) {
+        const {provider,plan,login} = credits[0];
+        monthly.push(accountSection({name:provider,plan,login},'monthly',credits));
+      }
+      document.querySelector('#monthly-table').innerHTML = monthly.some(section => section.html)
+        ? renderTable('Monthly credits',[...headings,'Resets at','Updated'],ordered(monthly))
+        : '<p class="empty">No monthly credit readings yet.</p>';
+      const extras = oneTimeCredits.filter(entry => !entry.accountId);
+      document.querySelector('#one-time-section').hidden = !extras.length;
+      document.querySelector('#one-time-table').innerHTML = extras.length
+        ? renderTable('One-time credits and codes',['Provider','Credit or code','Remaining','Dates','Updated'],extras.map(oneTimeRow).join(''))
+        : '';
+    }
+    render();
+    function focusAccountButton(attribute, accountId) {
+      const button = document.querySelector('[data-'+attribute+'="'+accountId+'"]');
+      if (button && button !== document.activeElement) button.focus();
+    }
+    function tick() {
+      // Each minute the tables are drawn again, so countdowns, colors, provider order and short dates follow the clock.
+      const focused = document.activeElement?.dataset;
+      render();
+      if (focused?.account) focusAccountButton('account',focused.account);
+      if (focused?.fiveHour) focusAccountButton('five-hour',focused.fiveHour);
+    }
+    if (typeof setInterval === 'function') setInterval(tick,MINUTE);
+    const tabs =[...document.querySelectorAll('[role=tab]')];
+    function selectTab(selected,focus=false){ for(const tab of tabs){const active=tab===selected;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;document.getElementById(tab.getAttribute('aria-controls')).hidden=!active;}if(focus)selected.focus(); }
+    tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>selectTab(tab));tab.addEventListener('keydown',event=>{let next;if(event.key==='ArrowRight')next=tabs[(index+1)%tabs.length];if(event.key==='ArrowLeft')next=tabs[(index+tabs.length-1)%tabs.length];if(event.key==='Home')next=tabs[0];if(event.key==='End')next=tabs[tabs.length-1];if(next){event.preventDefault();selectTab(next,true);}});});
+    const dialog = document.querySelector('#editor');
+    const form = document.querySelector('#edit-form');
+    let editing;
+    document.addEventListener('click', event => {
+      const toggle = event.target.closest('[data-five-hour]');
+      if (toggle) {
+        const accountId = toggle.dataset.fiveHour;
+        if (!expandedFiveHour.delete(accountId)) expandedFiveHour.add(accountId);
+        render();
+        focusAccountButton('five-hour',accountId);
+        return;
+      }
+      const button = event.target.closest('[data-account]');
+      if (!button) return;
+      editing = accounts.find(account => account.id === button.dataset.account);
+      const saved = savedAccount(editing);
+      const plan = configText(privateAccounts[editing.id]?.plan) || snapshot[editing.id]?.data?.plan || editing.plan;
+      document.querySelector('#editor-title').textContent = [editing.name,plan].filter(Boolean).join(' · ');
+      form.elements.login.value = displayedLogin(editing,saved) || '';
+      document.querySelector('#edit-windows').innerHTML = editing.rows.map((row,i) => {
+        const legend = editing.rows.filter(other => other.name === row.name).length > 1 ? row.note : limitName(row.name);
+        return '<fieldset><legend>'+html(legend)+'</legend><label for="remaining-'+i+'">Remaining (%)</label><input id="remaining-'+i+'" type="number" min="0" max="100" step="any"><label for="reset-'+i+'">Resets at</label><input id="reset-'+i+'" type="datetime-local"></fieldset>';
+      }).join('');
+      editing.rows.forEach((row,i) => {
+        const window = saved.windows?.[i] || {};
+        form.elements['remaining-'+i].value = window.remaining ?? '';
+        form.elements['reset-'+i].value = window.resetsAt || '';
+      });
+      document.querySelector('#edit-resets').hidden = !subscriptions.includes(editing);
+      form.elements.resets.value = saved.resets ?? '';
+      form.elements.expiry.value = saved.expiry || '';
+      document.querySelector('#dialog-error').textContent = '';
+      dialog.showModal();
+    });
+    document.querySelector('#cancel').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+      // A redraw may have replaced the edit button the dialog remembers.
+      if (!dialog.open && editing) focusAccountButton('account',editing.id);
+    });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const windows = editing.rows.map((row,i) => ({
+        remaining:form.elements['remaining-'+i].valueAsNumber,
+        resetsAt:form.elements['reset-'+i].value
+      }));
+      const login = form.elements.login.value.trim();
+      const data = {login:login, windows};
+      if (subscriptions.includes(editing)) {
+        data.resets = form.elements.resets.valueAsNumber;
+        data.expiry = form.elements.expiry.value;
+        if (data.resets === 0 && data.expiry) {
+          document.querySelector('#dialog-error').textContent = 'Clear First expiry when there are zero available resets.';
+          form.elements.expiry.focus();
+          return;
+        }
+      }
+      try { localStorage.setItem(keyFor(editing.id), JSON.stringify(data)); }
+      catch { document.querySelector('#dialog-error').textContent = 'This browser could not save your changes.'; return; }
+      dialog.close();
+      render();
+      document.querySelector('#notice').textContent = editing.name+' details saved in this browser.';
+    });
+  </script>
+</body>
+</html>

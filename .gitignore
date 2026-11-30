@@ -1,0 +1,13 @@
+.local/
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.playwright-cli/
+.playwright/
+api-budgets.json
+dashboard.json
+usage.json
+*-credits.json
+refresh.lock
+latest.html

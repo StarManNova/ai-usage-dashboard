@@ -1,0 +1,29 @@
+{
+  "timeZone": "America/New_York",
+  "hiddenProviders": [
+    "devin",
+    "google-secondary",
+    "x-app-api"
+  ],
+  "chatgpt-pro": {
+    "login": "Personal",
+    "plan": "Pro"
+  },
+  "monthlyCredits": [
+    {
+      "provider": "Google Colab",
+      "name": "Compute units",
+      "grantAmount": "200 compute units",
+      "observedOn": "2031-02-15"
+    }
+  ],
+  "oneTimeCredits": [
+    {
+      "provider": "Example platform",
+      "name": "Trial grant",
+      "grantAmount": "$20",
+      "observedOn": "2031-02-15",
+      "expiresOn": "2031-03-15"
+    }
+  ]
+}
